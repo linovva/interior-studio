@@ -171,7 +171,7 @@ async function displayARObjects(project) {
             buttonAR.textContent = 'Посмотреть в AR';
             buttonAR.classList.add('ar-button');
 
-            buttonAR.dataset.model = object.modelAndroid;
+            buttonAR.dataset.model = object.model;
 
             cardAR.appendChild(buttonAR);
 
