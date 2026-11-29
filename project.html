@@ -20,7 +20,7 @@
     </header>
 
     <!-- Контейнер проекта -->
-    <main class="hero" id="projectContainer"> 
+    <main class="hero" id="project-container"> 
         <section id="project-info" class="project-info"></section>
         <section id="project-interact" class="project-interact"></section>
     </main>
@@ -44,27 +44,35 @@
     </footer> 
 
     <!-- Модалки разных просмотрщиков -->
-    <dialog id="panoramaModal" class="panorama-modal">
+    <dialog id="panorama-modal" class="panorama-modal">
         <button class="modal-close"></button>
-        <div id="panoramaViewer"></div>
+        <div id="panorama-viewer"></div>
     </dialog>
 
-    <dialog id="modelModal" class="model-modal">
+    <dialog id="model-modal" class="model-modal">
         <button class="modal-close"></button>
-        <div id="modelViewer"></div>
+        <div id="model-viewer"></div>
     </dialog>
 
-    <dialog id="ARModal" class="AR-modal">
+    <dialog id="ar-modal" class="ar-modal">
         <button class="modal-close"></button>
-        <model-viewer 
-            id="ARViewer"
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            camera-controls>
-            <button slot="ar-button">
-                Разместить в комнате
-            </button>
-        </model-viewer>
+            <model-viewer
+                id="ar-viewer"
+                ar
+                ar-modes="webxr scene-viewer quick-look"
+                ar-scale="fixed"
+                ar-placement="floor"
+                xr-environment
+                shadow-intensity="1"
+                shadow-softness="0.8"
+                camera-controls
+                auto-rotate>
+
+                <button slot="ar-button">
+                    Разместить в комнате
+                </button>
+
+            </model-viewer>
     </dialog>
 
     <script type="importmap">

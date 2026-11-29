@@ -76,8 +76,8 @@ header {
     top: 50%;
 }
 
-#prevButton { left: 1rem; }
-#nextButton { right: 1rem; }
+#prev-button { left: 1rem; }
+#next-button { right: 1rem; }
 
 .gallery-main img {
     height: 100%;
@@ -124,24 +124,24 @@ header {
     cursor: pointer;
 }
 
-.interactPart{
+.interact-part{
     display: flex;
     justify-content: space-between;
 }
 
-.interactPart button{
+.interact-part button{
     width: 45%;
     padding: 1rem;
 }
 
-.card-container-AR{
+.ar-cards-container{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     padding: 2rem 5rem;
 }
 
-.card-container-AR img{
+.ar-cards-container img{
     max-height: 200px;
     width: 100%;
     object-fit: cover;
@@ -159,7 +159,7 @@ header {
     padding: 0;
 }
 
-#modelViewer, #panoramaViewer{
+#model-viewer, #panorama-viewer{
     width: 90%;
     height: 90%;
 }

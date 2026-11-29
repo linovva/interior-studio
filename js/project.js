@@ -4,7 +4,7 @@ import { createImg } from './utils.js';
 
 const params = new URLSearchParams(window.location.search);
 const id = Number(params.get('id'));
-const projectContainer = document.getElementById('projectContainer');
+const projectContainer = document.getElementById('project-container');
 
 
 function findProjectById(projects, id) {
@@ -60,16 +60,16 @@ function displayGallery(project) {
     main.classList.add('gallery-main');
 
     const mainImg = createImg(project.photos?.[0], project.name)
-    mainImg.id = 'mainImg';
+    mainImg.id = 'main-img';
     main.appendChild(mainImg);
 
     const prevButton = document.createElement('button');
-    prevButton.id = 'prevButton';
+    prevButton.id = 'prev-button';
     prevButton.classList.add('gallery-button');
     prevButton.textContent = '←';
 
     const nextButton = document.createElement('button');
-    nextButton.id = 'nextButton';
+    nextButton.id = 'next-button';
     nextButton.classList.add('gallery-button');
     nextButton.textContent = '→';
 
@@ -92,12 +92,12 @@ function displayGallery(project) {
     });
 
     const upButton = document.createElement('button');
-    upButton.id = 'scrollUp';
+    upButton.id = 'scroll-up';
     upButton.classList.add('gallery-button');
     upButton.textContent = '↑';
 
     const downButton = document.createElement('button');
-    downButton.id = 'scrollDown';
+    downButton.id = 'scroll-down';
     downButton.classList.add('gallery-button');
     downButton.textContent = '↓';
 
@@ -116,12 +116,12 @@ function displayInteractButtons(project) {
     const projectInteract = document.getElementById('project-interact');
 
     const interactPart = document.createElement('div');
-    interactPart.classList.add('interactPart');
+    interactPart.classList.add('interact-part');
 
     if (project.panoramas != null) {
         const buttonPanorama = document.createElement('button');
         buttonPanorama.textContent = '360-панорама интерьера';
-        buttonPanorama.id = 'panoramaButton';
+        buttonPanorama.id = 'panorama-button';
         interactPart.appendChild(buttonPanorama);
     }
 
@@ -129,7 +129,7 @@ function displayInteractButtons(project) {
     if (project.model3D != null) {
         const buttonModel3D = document.createElement('button');
         buttonModel3D.textContent = '3D-модель интерьера';
-        buttonModel3D.id = 'modelButton';
+        buttonModel3D.id = 'model-button';
         interactPart.appendChild(buttonModel3D);
     }
 
@@ -141,21 +141,6 @@ const isAndroid = /Android/i.test(navigator.userAgent);
 
 // Отображение кнопки просмотра в AR
 async function displayARObjects(project) {
-    // Проверяем ОС и поддержку AR
-    const ARViewer = document.getElementById('ARViewer');
-
-    if (isIOS) {
-        const supportsAR = document.createElement('a').relList.supports('ar');
-        if (!supportsAR) return;
-    }
-    
-    else if (isAndroid) {
-        const supportsAR = await navigator.xr?.isSessionSupported('immersive-ar') ?? false;
-        if (!supportsAR) return;
-    } else { // если это пк
-        return; 
-    }
-
     // Объекты интерьера, доступные в AR, если есть
     if (project.objects.length > 0) {
         const projectInteract = document.getElementById('project-interact');
@@ -165,7 +150,7 @@ async function displayARObjects(project) {
         projectInteract.appendChild(titleAR);
 
         const cardContainerAR = document.createElement('div');
-        cardContainerAR.classList.add('card-container-AR');
+        cardContainerAR.classList.add('ar-cards-container');
 
         project.objects.forEach(object => {
             const cardAR = document.createElement('div');
@@ -186,7 +171,6 @@ async function displayARObjects(project) {
             buttonAR.textContent = 'Посмотреть в AR';
             buttonAR.classList.add('ar-button');
 
-            if (isIOS) buttonAR.dataset.modelIOS = object.modelIOS; 
             buttonAR.dataset.model = object.modelAndroid;
 
             cardAR.appendChild(buttonAR);
@@ -212,8 +196,8 @@ async function displayProject(project) {
 
 // Обработчик мини-галереи
 function setupMiniGalleryListener() {
-    const upButton = document.getElementById('scrollUp');
-    const downButton = document.getElementById('scrollDown');
+    const upButton = document.getElementById('scroll-up');
+    const downButton = document.getElementById('scroll-down');
     const thumbnails = document.querySelector('.gallery-thumbnails');
 
     upButton.addEventListener('click', () => {
@@ -234,9 +218,9 @@ function setupMiniGalleryListener() {
 // Обработчик главной фотографии
 function setupGalleryListener(){
     let currentIndex = 0;
-    const prevButton = document.getElementById('prevButton');
-    const nextButton = document.getElementById('nextButton');
-    const mainImg = document.getElementById('mainImg');
+    const prevButton = document.getElementById('prev-button');
+    const nextButton = document.getElementById('next-button');
+    const mainImg = document.getElementById('main-img');
     const photos = document.querySelectorAll('.gallery-thumbnails img');
     const thumbnails = document.querySelector('.gallery-thumbnails');
 
@@ -264,8 +248,8 @@ let loadingPanoramaViewer = false;
 
 // Обработчик кнопки 360-панорамы
 function setupPanoramaListener(project){
-    const openButton = document.getElementById('panoramaButton');
-    const panoramaModal = document.getElementById('panoramaModal');
+    const openButton = document.getElementById('panorama-button');
+    const panoramaModal = document.getElementById('panorama-modal');
     const closeButton = panoramaModal.querySelector('.modal-close');
 
     openButton.addEventListener('click', async () => {
@@ -302,8 +286,8 @@ let loading3DViewer = false;
 
 // Обработчик кнопки 3Д-модели
 function setup3DmodelListener(project){
-    const openButton = document.getElementById('modelButton');
-    const modelModal = document.getElementById('modelModal');
+    const openButton = document.getElementById('model-button');
+    const modelModal = document.getElementById('model-modal');
     const closeButton = modelModal.querySelector('.modal-close');
 
     openButton.addEventListener('click', async () =>{
@@ -338,33 +322,22 @@ function setup3DmodelListener(project){
 let initARViewer = false; 
 
 // Обработчик кнопки AR
-function setupARListener(project){
-    const ARModal = document.getElementById('ARModal');
+function setupARListener() {
+    const ARModal = document.getElementById('ar-modal');
     const closeButton = ARModal.querySelector('.modal-close');
-    const ARViewer = ARModal.querySelector('#ARViewer');
+    const ARViewer = document.getElementById('ar-viewer');
     const openButtons = document.querySelectorAll('.ar-button');
 
     openButtons.forEach(button => {
         button.addEventListener('click', () => {
+            ARViewer.setAttribute('src', button.dataset.model);
             ARModal.showModal();
-
-            if (isIOS) {
-                ARViewer.src = button.dataset.model;
-                ARViewer.setAttribute(
-                    'ios-src',
-                    button.dataset.modelIOS
-                );
-            }
-
-            // Здесь будет твоя логика для Android
         });
     });
 
     closeButton.addEventListener('click', () => {
         ARModal.close();
     });
-
-    ARModal.addEventListener('close', () => {});
 }
 
 const project = findProjectById(projects, id);

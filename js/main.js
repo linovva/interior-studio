@@ -23,7 +23,7 @@ function displayProjects(projects) {
         const card = document.createElement('div');
         card.classList.add('card');
         
-        const img = createImg(project.photos[0], project.name);
+        const img = createImg(project.photos?.[0], project.name);
 
         card.appendChild(img);
 
@@ -67,9 +67,9 @@ function filterProjects(projects, styleFilter, roomFilter) {
 
 // устанавливает обработчики для фильтр-формы
 function setupFilterListener(){
-    const styleFilter = document.getElementById('styleFilter');
-    const roomFilter = document.getElementById('roomFilter');
-    const filterForm = document.getElementById('filterForm');
+    const styleFilter = document.getElementById('style-filter');
+    const roomFilter = document.getElementById('room-filter');
+    const filterForm = document.getElementById('filter-form');
     
     styleFilter.addEventListener('change', () => {
         filterProjects(projects, styleFilter.value, roomFilter.value);
@@ -86,8 +86,8 @@ function setupFilterListener(){
 
 // обработчики для кнопки-связи
 function setupContactButtonListener(){
-    const contactButton = document.getElementById('contactButton');
-    const contactModal = document.getElementById('contactModal');
+    const contactButton = document.getElementById('contact-button');
+    const contactModal = document.getElementById('contact-modal');
 
     contactButton.addEventListener('click', () =>{
         contactModal.showModal();
@@ -124,8 +124,8 @@ function validateContactForm(name, email, message) {
 
 // Обработка отправки формы
 function setupContactFormListener() {
-    const form = document.getElementById('contactForm');
-    const contactModal = document.getElementById('contactModal');
+    const form = document.getElementById('contact-form');
+    const contactModal = document.getElementById('contact-modal');
     const closeButton = document.querySelector('.modal-close');
 
     closeButton.addEventListener('click', () => {

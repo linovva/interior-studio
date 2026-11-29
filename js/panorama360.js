@@ -26,7 +26,7 @@ export async function initPanoramaViewer(project){
 
     // Рендерер
     renderer = new THREE.WebGLRenderer();
-    const viewer = document.getElementById('panoramaViewer');
+    const viewer = document.getElementById('panorama-viewer');
     viewer.appendChild(renderer.domElement);
     const width = viewer.clientWidth;
     const height = viewer.clientHeight;

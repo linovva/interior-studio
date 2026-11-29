@@ -19,7 +19,7 @@ export async function init3DViewer(project){
 
     // Рендер
     renderer = new THREE.WebGLRenderer();
-    const viewer = document.getElementById('modelViewer');
+    const viewer = document.getElementById('model-viewer');
     viewer.appendChild(renderer.domElement);
     const width = viewer.clientWidth;
     const height = viewer.clientHeight;

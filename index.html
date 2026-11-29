@@ -26,18 +26,18 @@
                 <h2>ПРОЕКТЫ</h2>
                 <h1>РЕАЛИЗОВАННЫЕ ДИЗАЙН-ПРОЕКТЫ</h1>
                 <p>Интерьеры, в которых сочетается комфорт и стиль</p>
-                <button id="contactButton">Связаться с нами →</button>
+                <button id="contact-button">Связаться с нами →</button>
             </div>
         </section>
 
         <!-- Категории интерьеров -->
         <section> 
-            <form id='filterForm' class="filter-form">
+            <form id='filter-form' class="filter-form">
 
                 <div class="filters">
                     <div class="filter-group">
-                        <label for="styleFilter">Стиль</label>
-                        <select id="styleFilter" name="styleFilter">
+                        <label for="style-filter">Стиль</label>
+                        <select id="style-filter" name="styleFilter">
                             <option value="all">Все</option>
                             <option value="Минимализм">Минимализм</option>
                             <option value="Скандинавский">Скандинавский</option>
@@ -46,8 +46,8 @@
                     </div>
 
                     <div class="filter-group">
-                        <label for="roomFilter">Тип помещения</label>
-                        <select id="roomFilter" name="roomFilter">
+                        <label for="room-filter">Тип помещения</label>
+                        <select id="room-filter" name="roomFilter">
                             <option value="all">Все</option>
                             <option value="Гостиная">Гостиная</option>
                             <option value="Спальня">Спальня</option>
@@ -56,7 +56,7 @@
                     </div>
                 </div>
 
-                <button id="resetButton" type="reset">Сбросить</button>
+                <button id="reset-button" type="reset">Сбросить</button>
             </form>
 
             <div class="cards-container"></div>
@@ -83,10 +83,10 @@
     </footer> 
 
     <!-- Модалка обратной связи -->
-    <dialog id="contactModal">
+    <dialog id="contact-modal">
         <h1>Связаться с нами</h1>
         <button class="modal-close">x</button>
-        <form id="contactForm">
+        <form id="contact-form">
             <input type="text" name="name" placeholder="Имя">
             <input type="text" name="email" placeholder="Email">
             <textarea name="message" placeholder="Ваше сообщение"></textarea>
