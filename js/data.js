@@ -19,7 +19,7 @@ const projects = [
                     name: "Ковёр",
                     image: "assets/images/sofa.jpg",
                     description: "Серый ковер",
-                    model: "assets/ar-models/carpet.glb",
+                    model: "assets/ar-models/carpet.usdz",
                     placement: "floor"
                 }]
     },
