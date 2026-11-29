@@ -330,6 +330,7 @@ function setupARListener() {
 
     openButtons.forEach(button => {
         button.addEventListener('click', () => {
+            console.log(button.dataset.model);
             ARViewer.setAttribute('src', button.dataset.model);
             ARModal.showModal();
         });
