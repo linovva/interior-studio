@@ -1,6 +1,7 @@
 import { initPanoramaViewer, startRendering as startPanoramaRendering, stopRendering as stopPanoramaRendering } from "./panorama360.js";
 import { init3DViewer, startRendering as start3DRendering, stopRendering as stop3DRendering } from "./viewer3D.js";
 import { createImg } from './utils.js';
+import { projects } from './data.js';
 
 const params = new URLSearchParams(window.location.search);
 const id = Number(params.get('id'));

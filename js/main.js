@@ -1,4 +1,5 @@
 import { createImg } from './utils.js';
+import { projects } from './data.js';
 
 // Бургер-меню
 const burger = document.getElementById('burger');
