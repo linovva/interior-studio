@@ -1,4 +1,61 @@
 import { createImg } from './utils.js';
+
+// Бургер-меню
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav-list');
+
+burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    nav.classList.toggle('active');
+
+    burger.setAttribute('aria-expanded',
+        nav.classList.contains('active'));
+});
+
+nav.querySelectorAll('a').forEach(link =>{
+    link.addEventListener('click', () => {
+        burger.classList.remove('active');
+        nav.classList.remove('active');
+        burger.setAttribute('aria-expanded', 'false');
+    });
+});
+
+document.querySelectorAll('.custom-select').forEach(container => {
+    const select = container.querySelector('select');
+    const summary = container.querySelector('summary');
+    const options = container.querySelector('.select-options');
+
+    Array.from(select.options).forEach(option => {
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.textContent = option.textContent;
+
+        if (option.selected) {
+            button.classList.add('selected');
+        }
+
+        button.type = 'button';
+        button.textContent = option.textContent;
+
+        button.addEventListener('click', () => {
+            options.querySelectorAll('button').forEach(btn => {
+            btn.classList.remove('selected');
+            });
+            button.classList.add('selected');
+            select.value = option.value;
+            summary.textContent = option.textContent;
+            container.open = false;
+
+            select.dispatchEvent(new Event('change', {
+                bubbles: true
+            }));
+        });
+
+        options.appendChild(button);
+    });
+});
+
 // Получение данных о проектах из JSON-файла
 async function loadProjects(){};
 
@@ -20,34 +77,39 @@ function displayProjects(projects) {
     }
 
     projects.forEach(project => {
-        const card = document.createElement('div');
+        const card = document.createElement('a');
+        card.href = `project.html?id=${project.id}`
         card.classList.add('card');
         
         const img = createImg(project.photos?.[0], project.name);
 
         card.appendChild(img);
 
+        const cardTextContainer = document.createElement('div');
+        cardTextContainer.classList.add('text-container'); 
+        card.append(cardTextContainer);
         const title = document.createElement('h3');
         title.textContent = project.name || 'Без названия';
-        card.appendChild(title);
+        cardTextContainer.appendChild(title);
 
         const description = document.createElement('p');
         description.textContent = project.description || 'Описание отсутствует';
-        card.appendChild(description);
+        cardTextContainer.appendChild(description);
+
+        const container = document.createElement('div');
+        cardTextContainer.appendChild(container);
 
         const style = document.createElement('p');
-        style.textContent = `Стиль: ${project.style || 'Не указан'}`;
-        card.appendChild(style);
+        style.textContent = `${project.style || 'Не указан'}`;
+        container.appendChild(style);
+
+        const dot = document.createElement('p');
+        dot.textContent = '|';
+        container.appendChild(dot);
 
         const roomType = document.createElement('p');
-        roomType.textContent = `Тип помещения: ${project.roomType || 'Не указан'}`;
-        card.appendChild(roomType);
-
-        const linkButton = document.createElement('a');
-        linkButton.href = `project.html?id=${project.id}`
-        linkButton.classList.add('card-link');
-        linkButton.textContent = '>';
-        card.appendChild(linkButton);
+        roomType.textContent = `${project.roomType || 'Не указан'}`;
+        container.appendChild(roomType);
 
         projectContainer.appendChild(card);
     });

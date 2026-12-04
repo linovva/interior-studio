@@ -9,25 +9,40 @@
 <body>
     <!-- Навигация и логотип -->
     <header>
-        <a href="index.html">INTERIOR-STUDIO</a>
+        <a href="index.html">INTERIORSTUDIO</a>
         <nav>
-            <ul class="nav-list">
+            <ul class="nav-list" id="nav-list">
                 <li><a href="index.html">Главная</a></li>
                 <li><a href="index.html">Портфолио</a></li>
                 <li><a href="#contacts">Контакты</a></li>
+                <button id="contact-button">Связаться</button>
             </ul>
         </nav>
+        <button class="burger" id="burger"
+            type="button"
+            aria-label="Меню"
+            aria-expanded="false"
+            aria-controls="nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <main>
 
         <section class="hero">
             <div class="hero-content">
-                <h2>ПРОЕКТЫ</h2>
-                <h1>РЕАЛИЗОВАННЫЕ ДИЗАЙН-ПРОЕКТЫ</h1>
-                <p>Интерьеры, в которых сочетается комфорт и стиль</p>
-                <button id="contact-button">Связаться с нами →</button>
+                <h2>СТУДИЯ ДИЗАЙНА ИНТЕРЬЕРОВ</h2>
+                <h1>НАШИ РЕАЛИЗОВАННЫЕ ДИЗАЙН-ПРОЕКТЫ</h1>
+                <p>Создаем интерьеры, в которых хочется жить</p>
             </div>
+            <picture class="hero-image">
+                <source media="(max-width: 768px)"
+                        srcset="assets/images/mini-hero.png">
+
+                <img src="assets/images/hero.png" alt="Интерьер">
+            </picture>
         </section>
 
         <!-- Категории интерьеров -->
@@ -36,27 +51,42 @@
 
                 <div class="filters">
                     <div class="filter-group">
-                        <label for="style-filter">Стиль</label>
-                        <select id="style-filter" name="styleFilter">
-                            <option value="all">Все</option>
-                            <option value="Минимализм">Минимализм</option>
-                            <option value="Скандинавский">Скандинавский</option>
-                            <option value="Современный">Современный</option>
-                        </select>
+                        <label>Помещение</label>
+
+                        <details class="custom-select">
+                            <summary>Все</summary>
+
+                            <select id="room-filter" name="roomFilter" hidden>
+                                <option value="all">Все</option>
+                                <option value="Гостиная">Гостиная</option>
+                                <option value="Спальня">Спальня</option>
+                                <option value="Кухня">Кухня</option>
+                            </select>
+
+                            <div class="select-options"></div>
+                        </details>
                     </div>
 
                     <div class="filter-group">
-                        <label for="room-filter">Тип помещения</label>
-                        <select id="room-filter" name="roomFilter">
-                            <option value="all">Все</option>
-                            <option value="Гостиная">Гостиная</option>
-                            <option value="Спальня">Спальня</option>
-                            <option value="Кухня">Кухня</option>
-                        </select>
+                        <label>Стиль</label>
+
+                        <details class="custom-select">
+                            <summary>Все</summary>
+
+                            <select id="style-filter" name="styleFilter" hidden>
+                                <option value="all">Все</option>
+                                <option value="Минимализм">Минимализм</option>
+                                <option value="Скандинавский">Скандинавский</option>
+                                <option value="Современный">Современный</option>
+                            </select>
+
+                            <div class="select-options"></div>
+                        </details>
                     </div>
                 </div>
 
-                <button id="reset-button" type="reset">Сбросить</button>
+                <button class="desktop" id="reset-button" type="reset">Сбросить</button>
+                <button class="mobile" id="reset-button" type="reset">⭯</button>
             </form>
 
             <div class="cards-container"></div>
@@ -66,9 +96,7 @@
 
     <footer>
         <div class="info">
-            <h2>СВЯЗЬ С НАМИ</h2>
-            <h1>Обсудим ваш проект</h1>
-            <p>Есть вопросы или предложения? Мы всегда готовы к общению</p>
+            <a href="index.html">INTERIORSTUDIO</a>
         </div>
         <div class="contacts" id="contacts">
             <div class="contact-item">
