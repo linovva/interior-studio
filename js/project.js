@@ -169,6 +169,7 @@ async function displayARObjects(project) {
 
         project.objects.forEach(object => {
             const cardAR = document.createElement('div');
+            cardAR.classList.add('ar-card');
 
             const imgAR = createImg(object.image, object.name);
 

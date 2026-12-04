@@ -2,53 +2,23 @@
 const projects = [
     {
         id: 1,
-        name: "Современная спальня",
+        name: "Кухня-гостиная в тёплых тонах",
         style: "Современный",
-        roomType: "Спальня",
-        description: "Проект спальни в современном стиле",
+        roomType: "Кухня-гостиная",
+        description: "Интерьер кухни-гостиной с деревянными панелями, светлой отделкой и зелёными акцентами. Пространство объединяет кухонную, обеденную зоны и зону отдыха.",
         photos: [
-            "assets/images/living1.jpg",
-            "assets/images/living2.jpg",
-            "assets/images/living3.jpg",
-            "assets/images/living4.jpg",
-            "assets/images/living5.jpg"
+            "assets/images/livingroom_1.png",
+            "assets/images/livingroom_2.png",
+            "assets/images/livingroom_3.png",
+            "assets/images/livingroom_4.png"
         ],
-        panoramas: "assets/panoramas/bedroom.png",
-        model3D: "assets/interior-models/bedroom.glb",
+        panoramas: "",
+        model3D: "",
         objects: [{
-                    name: "Ковёр",
-                    image: "assets/images/sofa.jpg",
-                    description: "Серый ковер",
-                    model: "assets/ar-models/carpet.usdz",
+                    name: "Оливковое кресло",
+                    image: "assets/images/livingroom_chair.png",
+                    model: "assets/ar-models/livingroom_chair.glb",
                     placement: "floor"
                 }]
-    },
-    {
-        id: 2,
-        name: "Скандинавская кухня",
-        style: "Скандинавский",
-        roomType: "Кухня",
-        description: "Кухня с натуральными материалами и светлой отделкой.",
-        photos: [
-            "assets/images/kitchen1.jpg",
-            "assets/images/kitchen2.jpg"
-        ],
-        panoramas: null,
-        model3D: null,
-        objects: []
-    },
-    {
-        id: 3,
-        name: "Минималистичная спальня",
-        style: "Минимализм",
-        roomType: "Спальня",
-        description: "Спальня с лаконичным интерьером.",
-        photos: [
-            "assets/images/bedroom1.jpg",
-            "assets/images/bedroom2.jpg"
-        ],
-        panoramas: null,
-        model3D: null,
-        objects: []
     }
 ];
