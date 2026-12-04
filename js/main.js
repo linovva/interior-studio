@@ -40,8 +40,9 @@ document.querySelectorAll('.custom-select').forEach(container => {
 
         button.addEventListener('click', () => {
             options.querySelectorAll('button').forEach(btn => {
-            btn.classList.remove('selected');
+                btn.classList.remove('selected');
             });
+
             button.classList.add('selected');
             select.value = option.value;
             summary.textContent = option.textContent;
@@ -143,6 +144,21 @@ function setupFilterListener(){
 
     filterForm.addEventListener('reset', () => {
         displayProjects(projects);
+
+        document.querySelectorAll('.custom-select').forEach(container => {
+            const summary = container.querySelector('summary');
+            const options = container.querySelector('.select-options');
+
+            summary.textContent = 'Все';
+
+            options.querySelectorAll('button').forEach(button => {
+                button.classList.remove('selected');
+            });
+
+            options.querySelector('button').classList.add('selected');
+
+            container.open = false;
+        });
     });
 }
 

@@ -20,7 +20,6 @@ function displayProjectInfo(project) {
     // Информация о проекте
     const projectInfo = document.getElementById('project-info');
     projectInfo.innerHTML = '';
-    projectInfo.classList.add('hero-content');
 
     const subtitle = document.createElement('h2');
     subtitle.textContent = "ПРОЕКТ";
@@ -34,13 +33,20 @@ function displayProjectInfo(project) {
     description.textContent = project.description || 'Описание отсутствует';
     projectInfo.appendChild(description);
 
+    const tagsContainer = document.createElement('div');
+    projectInfo.appendChild(tagsContainer);
+
     const style = document.createElement('p');
-    style.textContent = `Стиль: ${project.style || 'Не указан'}`;
-    projectInfo.appendChild(style);
+    style.textContent = `${project.style || 'Не указан'}`;
+    tagsContainer.appendChild(style);
+
+    const dot = document.createElement('p');
+    dot.textContent = '|';
+    tagsContainer.appendChild(dot);
 
     const roomType = document.createElement('p');
-    roomType.textContent = `Тип помещения: ${project.roomType || 'Не указан'}`;
-    projectInfo.appendChild(roomType);
+    roomType.textContent = `${project.roomType || 'Не указан'}`;
+    tagsContainer.appendChild(roomType);
 }
 
 // Отображение галереи проекта
@@ -94,12 +100,21 @@ function displayGallery(project) {
     const upButton = document.createElement('button');
     upButton.id = 'scroll-up';
     upButton.classList.add('gallery-button');
-    upButton.textContent = '↑';
 
     const downButton = document.createElement('button');
     downButton.id = 'scroll-down';
     downButton.classList.add('gallery-button');
-    downButton.textContent = '↓';
+
+    const media = window.matchMedia('(max-width: 768px)');
+
+    function updateArrows() {
+        upButton.textContent = media.matches ? '←' : '↑';
+        downButton.textContent = media.matches ? '→' : '↓';
+    }
+
+    updateArrows();
+
+    media.addEventListener('change', updateArrows);
 
     sidebar.appendChild(upButton);
     sidebar.appendChild(thumbnails);
@@ -341,7 +356,24 @@ function setupARListener() {
     });
 }
 
+// Обработчик кнопки обратной связи
+function setupContactButtonListener(){
+    const contactButton = document.getElementById('contact-button');
+    const contactModal = document.getElementById('contact-modal');
+
+    contactButton.addEventListener('click', () =>{
+        contactModal.showModal();
+    });
+
+    document.addEventListener('click', (e) =>{
+        if (!e.target.classList.contains('modal-close')) return;
+        contactModal.close();
+    })
+}
+
 const project = findProjectById(projects, id);
+
+setupContactButtonListener();
 
 if (project) {
     await displayProject(project);

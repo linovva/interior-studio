@@ -15,8 +15,18 @@
                 <li><a href="index.html">Главная</a></li>
                 <li><a href="index.html">Портфолио</a></li>
                 <li><a href="#contacts">Контакты</a></li>
+                <button id="contact-button">Связаться</button>
             </ul>
         </nav>
+        <button class="burger" id="burger"
+            type="button"
+            aria-label="Меню"
+            aria-expanded="false"
+            aria-controls="nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <!-- Контейнер проекта -->
@@ -73,6 +83,18 @@
                 </button>
 
             </model-viewer>
+    </dialog>
+    
+    <!-- Модалка обратной связи -->
+    <dialog id="contact-modal">
+        <h1>Связаться с нами</h1>
+        <button class="modal-close">x</button>
+        <form id="contact-form">
+            <input type="text" name="name" placeholder="Имя">
+            <input type="text" name="email" placeholder="Email">
+            <textarea name="message" placeholder="Ваше сообщение"></textarea>
+            <button type="submit">Отправить</button>
+        </form>
     </dialog>
 
     <script src="js/data.js"></script>
