@@ -146,6 +146,7 @@ button:not(.burger):active {
     flex-direction: column;
     gap: 2rem;
     margin: 0 1rem;
+    width: calc(100% - 2rem);
 }
 
 .project-interact h2{
