@@ -347,7 +347,7 @@ function setupARListener() {
 
     openButtons.forEach(button => {
         button.addEventListener('click', () => {
-            console.log(button.dataset.model);
+            console.log(new URL(button.dataset.model, window.location.href).href);
             ARViewer.setAttribute('src', button.dataset.model);
             ARModal.showModal();
         });
