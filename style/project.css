@@ -369,10 +369,12 @@ footer > :first-child{
     .gallery-thumbnails{
         flex-direction: row;
         overflow-x: auto;
+        min-width: 0;
     }
 
     .gallery-thumbnails img{
         width: 30%;
+        flex-shrink: 0;
     }
 
     button.gallery-button{
@@ -400,6 +402,10 @@ footer > :first-child{
 
     .interact-part{
         margin: 0 0;
+    }
+
+    .ar-cards-container{
+        padding: 2rem 0;
     }
 
     footer{
