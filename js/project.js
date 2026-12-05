@@ -2,6 +2,7 @@ import { initPanoramaViewer, startRendering as startPanoramaRendering, stopRende
 import { init3DViewer, startRendering as start3DRendering, stopRendering as stop3DRendering } from "./viewer3D.js";
 import { createImg } from './utils.js';
 import { projects } from './data.js';
+import '@google/model-viewer';
 
 const params = new URLSearchParams(window.location.search);
 const id = Number(params.get('id'));
